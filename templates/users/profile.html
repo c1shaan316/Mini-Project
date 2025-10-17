@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Profile</h2>
+<form method="post" class="row g-3 col-md-6">
+  {% csrf_token %}
+  <div class="col-md-6">
+    <label class="form-label">Full name</label>
+    <input type="text" name="full_name" class="form-control" value="{{ user.full_name }}">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Contact number</label>
+    <input type="text" name="contact_number" class="form-control" value="{{ user.contact_number }}">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Year of study</label>
+    <select name="year_of_study" class="form-select">
+      <option value="" {% if not user.year_of_study %}selected{% endif %}>-- Select --</option>
+      <option value="1" {% if user.year_of_study == 1 %}selected{% endif %}>1st</option>
+      <option value="2" {% if user.year_of_study == 2 %}selected{% endif %}>2nd</option>
+      <option value="3" {% if user.year_of_study == 3 %}selected{% endif %}>3rd</option>
+      <option value="4" {% if user.year_of_study == 4 %}selected{% endif %}>4th</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

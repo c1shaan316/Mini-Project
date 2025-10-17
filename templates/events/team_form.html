@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Team for {{ event.title }}</h2>
+<form method="post" class="row g-3 col-md-6">
+  {% csrf_token %}
+  <div class="col-12">
+    <label class="form-label">Team name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Members (usernames, comma-separated; include yourself)</label>
+    <input type="text" name="members" class="form-control">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Create Team</button>
+  </div>
+</form>
+{% endblock %}

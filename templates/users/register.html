@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register</h2>
+<form method="post" class="row g-3 col-md-6">
+  {% csrf_token %}
+  <div class="col-md-6">
+    <label class="form-label">Username</label>
+    <input type="text" name="username" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-control">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Password</label>
+    <input type="password" name="password" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Full name</label>
+    <input type="text" name="full_name" class="form-control">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Contact number</label>
+    <input type="text" name="contact_number" class="form-control">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Year of study</label>
+    <select name="year_of_study" class="form-select">
+      <option value="">-- Select --</option>
+      <option value="1">1st</option>
+      <option value="2">2nd</option>
+      <option value="3">3rd</option>
+      <option value="4">4th</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success" type="submit">Register</button>
+  </div>
+</form>
+{% endblock %}
