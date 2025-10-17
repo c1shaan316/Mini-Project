@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Leaderboard</h2>
+<table class="table table-striped w-auto">
+  <thead>
+    <tr>
+      <th>Year</th>
+      <th>Points</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in ranking %}
+    <tr>
+      <td>{{ row.year }}{% if row.year == 1 %}st{% elif row.year == 2 %}nd{% elif row.year == 3 %}rd{% else %}th{% endif %}</td>
+      <td>{{ row.points }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
